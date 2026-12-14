@@ -16,6 +16,8 @@ LINE = (
 
 
 def main() -> None:
+    # Gate guard: exactly one English line within the 200-character cap.
+    assert 1 <= len(LINE) <= 200 and "\n" not in LINE
     output_path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     directory = os.path.dirname(os.path.abspath(output_path))
     os.makedirs(directory, exist_ok=True)
